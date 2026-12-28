@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193546">
+  <meta name="description" content="SGR Registre — assistant intelligent de réunion, transcription et documents.">
+  <title>SGR Registre — Assistant de réunion</title>
+  <link rel="manifest" href="/static/manifest.json" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/ui.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="SGR Registre accueil">
+      <span class="brand-mark">SGR</span><span><b>SGR Registre</b><small>MEETING INTELLIGENCE</small></span>
+    </a>
+    <button class="new-meeting" id="newMeeting"><span>＋</span> Nouvelle réunion</button>
+    <nav class="side-nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-view="home"><span>⌂</span>Vue d'ensemble</button>
+      <button class="nav-item" data-view="meetings"><span>◷</span>Mes réunions</button>
+      <button class="nav-item" data-view="assistant"><span>✳</span>Assistant IA</button>
+      <button class="nav-item" data-view="tasks"><span>✓</span>Actions & tâches</button>
+      <button class="nav-item" data-view="library"><span>▤</span>Bibliothèque</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="privacy-note"><span class="status-dot"></span><div><b>Session locale</b><small>Vos notes restent dans ce navigateur</small></div></div>
+      <button class="nav-item" id="themeToggle"><span>◐</span>Changer le thème</button>
+      <div class="sidebar-foot">SGR Registre <span>v2.0</span></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
+      <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="pageTitle">Vue d'ensemble</b></div>
+      <div class="top-actions">
+        <span class="connection" id="connection"><span class="status-dot"></span>Vérification IA…</span>
+        <button class="avatar" title="Assistant SGR Registre">S</button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> VOTRE ESPACE DE TRAVAIL INTELLIGENT</span>
+          <h1>Chaque réunion mérite<br><em>une intelligence en plus.</em></h1>
+          <p>Capturez les échanges, transformez-les en décisions et faites travailler vos idées.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="heroRecord">＋ Démarrer une réunion</button>
+            <button class="secondary-button" id="heroAssistant">✳ Parler à l'assistant</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="wave-card"><div class="wave-label"><span class="live-indicator"></span> INTELLIGENCE ACTIVE</div>
+            <div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="wave-caption"><span>ÉCOUTER</span><span>COMPRENDRE</span><span>AGIR</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">VOTRE ACTIVITÉ</span><h2>Vue d'ensemble</h2></div><button class="text-button" data-go="meetings">Toutes les réunions ↗</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon green">◷</span><div><small>Réunions enregistrées</small><strong id="statMeetings">0</strong><span class="stat-foot">Dans cet espace</span></div></article>
+        <article class="stat-card"><span class="stat-icon violet">▤</span><div><small>Minutes transcrites</small><strong id="statMinutes">0</strong><span class="stat-foot">Durée cumulée</span></div></article>
+        <article class="stat-card"><span class="stat-icon amber">✓</span><div><small>Actions identifiées</small><strong id="statTasks">0</strong><span class="stat-foot">À suivre</span></div></article>
+        <article class="stat-card"><span class="stat-icon blue">✳</span><div><small>Assistant IA</small><strong id="statStatus">Prêt</strong><span class="stat-foot">Selon configuration API</span></div></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel recent-panel"><div class="panel-heading"><div><span class="eyebrow">HISTORIQUE</span><h3>Réunions récentes</h3></div><button class="icon-button" data-go="meetings" aria-label="Voir toutes les réunions">↗</button></div><div id="recentMeetings" class="meeting-list"></div></section>
+        <section class="panel quick-panel"><div class="panel-heading"><div><span class="eyebrow">ACCÈS RAPIDE</span><h3>Que souhaitez-vous faire ?</h3></div></div>
+          <button class="quick-action" id="quickAudio"><span class="quick-icon">◉</span><span><b>Enregistrer une réunion</b><small>Microphone ou audio d'un onglet</small></span><i>→</i></button>
+          <button class="quick-action" id="quickImport"><span class="quick-icon violet">⇧</span><span><b>Importer un fichier</b><small>Audio, PDF ou transcription</small></span><i>→</i></button>
+          <button class="quick-action" id="quickAsk"><span class="quick-icon amber">✳</span><span><b>Demander à SGR Registre</b><small>Une question, une analyse, un livrable</small></span><i>→</i></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-meetings">
+      <div class="page-intro"><div><span class="eyebrow">VOTRE HISTORIQUE</span><h1>Mes réunions</h1><p>Retrouvez, consultez et exploitez vos comptes rendus.</p></div><button class="primary-button" id="meetingsRecord">＋ Nouvelle réunion</button></div>
+      <div class="toolbar"><input id="meetingSearch" class="search-input" placeholder="⌕  Rechercher une réunion…"><select id="meetingFilter"><option value="all">Toutes les réunions</option><option value="fav">Favoris</option></select></div>
+      <div id="allMeetings" class="meeting-grid"></div>
+    </section>
+
+    <section class="view" id="view-assistant">
+      <div class="page-intro"><div><span class="eyebrow">VOTRE COPILOTE</span><h1>Assistant IA</h1><p>Posez une question sur une réunion ou demandez une tâche générale.</p></div><span class="ai-pill"><span class="pulse-dot"></span> SGR Registre</span></div>
+      <div class="assistant-layout">
+        <div class="assistant-main panel">
+          <div class="assistant-head"><div class="assistant-avatar">✳</div><div><b>SGR Registre</b><small>Assistant polyvalent · Contexte documentaire optionnel</small></div><button class="text-button" id="clearGlobalChat">Nouvelle conversation</button></div>
+          <div class="chat-messages" id="globalMessages"><div class="welcome-message"><div class="welcome-mark">✳</div><h2>Que puis-je faire pour vous ?</h2><p>Je peux analyser vos réunions, expliquer un passage, calculer, créer des documents ou des tableaux Excel.</p><div class="prompt-chips"><button data-prompt="Aide-moi à organiser mes priorités de la semaine.">Organiser mes priorités</button><button data-prompt="Explique-moi comment fonctionne un système RAG.">Expliquer un concept</button><button data-prompt="Crée un tableau Excel de suivi de projet avec des tâches, responsables, priorités et échéances.">Créer un fichier Excel</button></div></div></div>
+          <form class="chat-composer" id="globalForm"><textarea id="globalInput" rows="1" placeholder="Écrivez votre demande à SGR Registre…" required></textarea><button class="send-button" type="submit" aria-label="Envoyer">↑</button></form>
+          <div class="composer-foot"><span>Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne</span><span>Vérifiez les résultats importants.</span></div>
+        </div>
+        <aside class="assistant-side">
+          <div class="panel side-info"><span class="eyebrow">CAPACITÉS</span><h3>Un assistant qui passe à l'action.</h3>
+            <div class="capability"><span>▤</span><div><b>Documents</b><small>Word, texte et Excel</small></div></div>
+            <div class="capability"><span>⌗</span><div><b>Analyse</b><small>Calculs, synthèses et extraction</small></div></div>
+            <div class="capability"><span>◷</span><div><b>Réunions</b><small>Recherche dans les transcriptions</small></div></div>
+            <div class="capability"><span>✓</span><div><b>Organisation</b><small>Listes d'actions et tâches</small></div></div>
+          </div>
+          <div class="notice-card"><b>À savoir</b><p>L'assistant peut utiliser les outils activés sur ce serveur. Les actions externes (emails, calendrier, comptes) nécessitent des intégrations et autorisations supplémentaires.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-tasks">
+      <div class="page-intro"><div><span class="eyebrow">SUIVI OPÉRATIONNEL</span><h1>Actions & tâches</h1><p>Transformez les échanges en actions concrètes.</p></div><button class="primary-button" id="addTask">＋ Ajouter une tâche</button></div>
+      <div class="toolbar"><select id="taskFilter"><option value="open">À faire</option><option value="all">Toutes</option><option value="done">Terminées</option></select></div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="view" id="view-library">
+      <div class="page-intro"><div><span class="eyebrow">VOS RESSOURCES</span><h1>Bibliothèque</h1><p>Importez des fichiers et transformez leur contenu en connaissances exploitables.</p></div><button class="primary-button" id="libraryImport">⇧ Importer</button></div>
+      <div class="library-drop" id="dropZone"><div class="drop-icon">⇧</div><h3>Déposez vos fichiers ici</h3><p>Audio (WAV, MP3, M4A, WEBM) ou PDF textuel.</p><button class="secondary-button" id="browseFiles">Parcourir les fichiers</button></div>
+      <div id="libraryItems" class="meeting-grid"></div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="recordModal" aria-hidden="true">
+  <section class="modal record-modal">
+    <div class="modal-head"><div><span class="eyebrow">CAPTURE AUDIO</span><h2>Nouvel enregistrement</h2></div><button class="icon-button" data-close="recordModal">×</button></div>
+    <div class="record-content">
+      <div class="record-orbit"><div class="record-core" id="recordCore">◉</div></div>
+      <div class="record-timer" id="recordTimer">00:00:00</div><div class="record-status" id="recordStatus">Prêt à enregistrer</div>
+      <div class="record-controls"><label class="toggle-line"><input type="checkbox" id="captureTab"><span class="toggle"></span><span><b>Inclure le son de l'onglet</b><small>Choisissez l'onglet et cochez « Partager l'audio ».</small></span></label>
+        <div class="record-buttons"><button class="record-start" id="recordButton">● Démarrer</button><button class="secondary-button" id="cancelRecord" data-close="recordModal">Annuler</button></div>
+      </div>
+      <div class="live-transcript"><div class="live-heading"><span class="live-indicator"></span> TRANSCRIPTION EN COURS <small id="chunkStatus">En attente</small></div><div id="liveTranscript">Les paroles transcrites apparaîtront ici.</div></div>
+      <p class="audio-disclaimer">La qualité dépend du microphone, de la salle, du bruit et de la position des participants. Une portée de 15 m nécessite un équipement microphonique adapté ; le navigateur seul ne peut pas la garantir.</p>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="detailModal" aria-hidden="true">
+  <section class="modal detail-modal">
+    <div class="modal-head"><button class="text-button" id="detailBack">← Retour</button><div class="detail-actions"><button class="icon-button" id="toggleFavorite" title="Favori">♡</button><button class="icon-button danger" id="deleteMeeting" title="Supprimer">⌫</button><button class="icon-button" data-close="detailModal">×</button></div></div>
+    <div class="detail-title"><span class="eyebrow">COMPTE RENDU DE RÉUNION</span><h2 id="detailTitle"></h2><p id="detailMeta"></p></div>
+    <div class="detail-tabs"><button class="tab-button active" data-detail-tab="summary">Synthèse</button><button class="tab-button" data-detail-tab="transcript">Transcription</button><button class="tab-button" data-detail-tab="chat">Interroger cette réunion</button></div>
+    <div class="detail-content" id="detailContent"></div>
+    <div class="export-bar" id="exportBar"><span>Exporter le compte rendu</span><button data-export="docx">Word ↓</button><button data-export="xlsx">Excel ↓</button><button data-export="txt">Texte ↓</button></div>
+  </section>
+</div>
+
+<input type="file" id="fileInput" hidden accept="audio/*,.pdf,.txt">
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
